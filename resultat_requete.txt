@@ -1,0 +1,6 @@
+# Requete : requete.rq | graphe : semaine3_LANGOUL.ttl (399 triplets)
+# Execute le 2026-12-08 00:51 | 2 ligne(s)
+image                            | labelFr                                 | labelEn                                      | severite
+---------------------------------+-----------------------------------------+----------------------------------------------+---------
+http://example.org/manioc/Image1 | chlorose (zones jaunes du lobe central) | chlorosis (yellow areas of the central lobe) | 28.7693 
+http://example.org/manioc/Image1 | chlorose (zones jaunes du lobe central) | chlorosis (yellow areas of the central lobe) | 28.7693 

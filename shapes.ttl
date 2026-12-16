@@ -1,0 +1,55 @@
+# Formes SHACL - Semaine 3 - LANGOUL
+# Une forme est donnee en exemple. Les deux autres sont a ecrire.
+# Trois contraintes : (a) symptome / feuille, (b) severite, (c) licence de l'image.
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+@prefix ex: <http://example.org/manioc/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+# Exemple : chaque chlorose est observee sur exactement une feuille.
+ex:FormeSymptome
+    a sh:NodeShape ;
+    sh:targetClass agrovoc:c_1579 ;
+    sh:property [
+        sh:path ex:observeSur ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Un symptome doit etre observe sur exactement une feuille."@fr
+    ] .
+
+# A COMPLETER : forme 2 - la severite est un nombre entre 0 et 100
+#   (indice : sh:datatype, sh:minInclusive, sh:maxInclusive)
+#     Cible : les observations typees ex:ObservationSeverite.
+#     sh:or : « numerique » = decimal, entier, double ou float (SHACL compare le
+#     type exact, donc on liste les types numeriques acceptes).
+ex:FormeSeverite
+    a sh:NodeShape ;
+    sh:targetClass ex:ObservationSeverite ;
+    sh:property [
+        sh:path sosa:hasSimpleResult ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:float ]
+        ) ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 100 ;
+        sh:message "La severite doit etre un nombre compris entre 0 et 100."@fr
+    ] .
+
+# A COMPLETER : forme 3 - chaque image source a une licence (dcterms:license), donnee comme une IRI.
+ex:FormeImage
+    a sh:NodeShape ;
+    sh:targetClass ex:ImageSource ;
+    sh:property [
+        sh:path dcterms:license ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Chaque image source doit avoir une licence (dcterms:license)."@fr
+    ] .

@@ -1,0 +1,2 @@
+image,modele_sam,score_sam_symptome,score_sam_lobe,surface_symptome_px,surface_lobe_px,severite_pourcent,iou,dice
+images/Manioc3.jpeg,vit_b,0.7595,0.9417,5774,20070,28.7693,0.5076,0.6734

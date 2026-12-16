@@ -1,0 +1,36 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "symptome",
+      "points": [
+        [
+          386.6624999307001,
+          553.6803835015915
+        ],
+        [
+          343.3500002772001,
+          645.8178827644914
+        ],
+        [
+          357.7422415413725,
+          697.1207918368268
+        ],
+        [
+          385.4880387331992,
+          658.2617404235613
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "../images/Manioc3.jpeg",
+  "imageData": null,
+  "imageHeight": 1008,
+  "imageWidth": 756
+}

@@ -1,0 +1,12 @@
+{
+  "auteur": "LANGOUL FADILA MARIAMA MOUNIRA",
+  "date_prise_vue": "2026-12-02",
+  "lieu": "Yaoundé",
+  "appareil": "GOOGLE PIXEL 6a",
+  "licence_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "maladie_agrovoc": {
+  	"uri": "http://aims.fao.org/aos/agrovoc/c_33962",
+  	"label_en": "African cassava mosaic virus",
+  	"consulte_le": "2026-11-30"
+	}
+}

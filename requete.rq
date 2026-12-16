@@ -1,0 +1,25 @@
+# Requete SPARQL - Semaine 3 - LANGOUL
+# Doit renvoyer : l'image, le label du symptome en francais et en anglais, la severite.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ex: <http://example.org/manioc/>
+
+SELECT ?image ?labelFr ?labelEn ?severite
+WHERE {
+  # L'annotation relie l'image (cible) au symptome (corps)
+  ?annotation a oa:Annotation ;
+              oa:hasTarget ?image ;
+              oa:hasBody ?symptome .
+  ?symptome a ex:Symptome ;
+            rdfs:label ?labelFr ;
+            rdfs:label ?labelEn .
+  FILTER (lang(?labelFr) = "fr" && lang(?labelEn) = "en")
+
+  # La severite est une observation SOSA portant sur ce symptome
+  ?obs a ex:ObservationSeverite ;
+       sosa:hasFeatureOfInterest ?symptome ;
+       sosa:hasSimpleResult ?severite .
+}

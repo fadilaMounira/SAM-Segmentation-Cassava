@@ -1,0 +1,17 @@
+{
+  "_consigne": "Exemple de format. Remplace toutes les valeurs par les tiennes. label 1 = point positif, 0 = point negatif. Coordonnees en pixels (x, y).",
+  "image": "images/Manioc3.jpeg",
+  "modele_sam": "vit_b",
+  "checkpoint": "checkpoints/sam_vit_b_01ec64.pth",
+  "multimask_output": false ,
+  "masques": {
+    "symptome": {
+      "points": [[375, 643], [359, 652], [358, 672], [361, 693], [335, 680], [328, 705], [382, 706], [362, 735], [338, 730]],
+      "labels": [1, 1, 1, 1, 0, 0, 0, 0, 0]
+    },
+    "lobe": {
+      "points": [[345, 720], [372, 680], [380, 600], [260, 720], [430, 730], [300, 870], [340, 790]],
+      "labels": [1, 1, 1, 0, 0, 0, 1]
+    }
+  }
+}

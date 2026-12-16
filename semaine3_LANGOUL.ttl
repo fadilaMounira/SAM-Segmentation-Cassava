@@ -1,0 +1,488 @@
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/manioc/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix po: <http://purl.obolibrary.org/obo/PO_> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:EnsemblePoints a rdfs:Class ;
+    rdfs:label "set of prompt points"@en,
+        "ensemble de points"@fr .
+
+ex:Feuille a rdfs:Class ;
+    rdfs:label "leaf"@en,
+        "feuille"@fr .
+
+ex:ImageSource a rdfs:Class ;
+    rdfs:label "source image"@en,
+        "image source"@fr .
+
+ex:Lobe a rdfs:Class ;
+    rdfs:label "lobe (leaflet)"@en,
+        "lobe"@fr .
+
+ex:Maladie a rdfs:Class ;
+    rdfs:label "disease"@en,
+        "maladie"@fr .
+
+ex:ObservationSeverite a rdfs:Class ;
+    rdfs:label "severity observation"@en,
+        "observation de sévérité"@fr ;
+    rdfs:subClassOf sosa:Observation .
+
+ex:Plante a rdfs:Class ;
+    rdfs:label "plant"@en,
+        "plante"@fr .
+
+ex:PointPrompt a rdfs:Class ;
+    rdfs:label "SAM prompt point"@en,
+        "point de prompt SAM"@fr .
+
+ex:Symptome a rdfs:Class ;
+    rdfs:label "symptom"@en,
+        "symptôme"@fr .
+
+ex:Unite a rdfs:Class ;
+    rdfs:label "unit of measure"@en,
+        "unité de mesure"@fr .
+
+ex:AnnotationLobeSAM a oa:Annotation ;
+    rdfs:label "annotation: SAM mask of the lobe"@en,
+        "annotation : masque SAM du lobe"@fr ;
+    ex:fichierMasque "masques/masque_lobe.png" ;
+    oa:hasBody ex:Lobe1 ;
+    oa:hasTarget ex:Image1 ;
+    oa:motivatedBy oa:identifying ;
+    prov:wasDerivedFrom ex:MasqueLobeSAM ;
+    prov:wasGeneratedBy ex:ActiviteSegmentationSAM .
+
+ex:AnnotationSymptomeManuel a oa:Annotation ;
+    rdfs:label "annotation: manual annotation of the symptom"@en,
+        "annotation : annotation manuelle du symptôme"@fr ;
+    ex:fichierMasque "masques/annotation_manuelle.png" ;
+    oa:hasBody ex:Symptome1 ;
+    oa:hasTarget ex:Image1 ;
+    oa:motivatedBy oa:identifying ;
+    prov:wasDerivedFrom ex:MasqueSymptomeManuel ;
+    prov:wasGeneratedBy ex:ActiviteAnnotationManuelle .
+
+ex:AnnotationSymptomeSAM a oa:Annotation ;
+    rdfs:label "annotation: SAM mask of the symptom"@en,
+        "annotation : masque SAM du symptôme"@fr ;
+    ex:fichierMasque "masques/masque_symptome.png" ;
+    oa:hasBody ex:Symptome1 ;
+    oa:hasTarget ex:Image1 ;
+    oa:motivatedBy oa:identifying ;
+    prov:wasDerivedFrom ex:MasqueSymptomeSAM ;
+    prov:wasGeneratedBy ex:ActiviteSegmentationSAM .
+
+ex:Obs_Dice a sosa:Observation ;
+    rdfs:label "Dice (SAM vs manual annotation)"@en,
+        "Dice (SAM vs annotation manuelle)"@fr ;
+    ex:unite ex:SansUnite ;
+    prov:wasGeneratedBy ex:ActiviteQuantification ;
+    sosa:hasFeatureOfInterest ex:Symptome1 ;
+    sosa:hasSimpleResult 0.6734 ;
+    sosa:observedProperty ex:Dice .
+
+ex:Obs_IoU a sosa:Observation ;
+    rdfs:label "IoU (SAM vs manual annotation)"@en,
+        "IoU (SAM vs annotation manuelle)"@fr ;
+    ex:unite ex:SansUnite ;
+    prov:wasGeneratedBy ex:ActiviteQuantification ;
+    sosa:hasFeatureOfInterest ex:Symptome1 ;
+    sosa:hasSimpleResult 0.5076 ;
+    sosa:observedProperty ex:IoU .
+
+ex:Obs_ScoreSAM_Lobe a sosa:Observation ;
+    rdfs:label "SAM confidence score, lobe"@en,
+        "score de confiance SAM, lobe"@fr ;
+    ex:unite ex:SansUnite ;
+    prov:wasGeneratedBy ex:ActiviteSegmentationSAM ;
+    sosa:hasFeatureOfInterest ex:Lobe1 ;
+    sosa:hasSimpleResult 0.9417 ;
+    sosa:observedProperty ex:ScoreConfianceSAM .
+
+ex:Obs_ScoreSAM_Symptome a sosa:Observation ;
+    rdfs:label "SAM confidence score, symptom"@en,
+        "score de confiance SAM, symptôme"@fr ;
+    ex:unite ex:SansUnite ;
+    prov:wasGeneratedBy ex:ActiviteSegmentationSAM ;
+    sosa:hasFeatureOfInterest ex:Symptome1 ;
+    sosa:hasSimpleResult 0.7595 ;
+    sosa:observedProperty ex:ScoreConfianceSAM .
+
+ex:Obs_SeveriteSymptome a ex:ObservationSeverite,
+        sosa:Observation ;
+    rdfs:label "severity (%)"@en,
+        "sévérité (%)"@fr ;
+    ex:unite ex:Pourcent ;
+    prov:wasGeneratedBy ex:ActiviteQuantification ;
+    sosa:hasFeatureOfInterest ex:Symptome1 ;
+    sosa:hasSimpleResult 28.7693 ;
+    sosa:observedProperty ex:Severite .
+
+ex:Obs_SurfaceLobe a sosa:Observation ;
+    rdfs:label "lobe area (px)"@en,
+        "surface du lobe (px)"@fr ;
+    ex:unite ex:Pixel ;
+    prov:wasGeneratedBy ex:ActiviteQuantification ;
+    sosa:hasFeatureOfInterest ex:Lobe1 ;
+    sosa:hasSimpleResult 20070 ;
+    sosa:observedProperty ex:Surface .
+
+ex:Obs_SurfaceSymptome a sosa:Observation ;
+    rdfs:label "symptom area (px)"@en,
+        "surface du symptôme (px)"@fr ;
+    ex:unite ex:Pixel ;
+    prov:wasGeneratedBy ex:ActiviteQuantification ;
+    sosa:hasFeatureOfInterest ex:Symptome1 ;
+    sosa:hasSimpleResult 5774 ;
+    sosa:observedProperty ex:Surface .
+
+ex:aPoint a owl:ObjectProperty ;
+    rdfs:label "has point"@en,
+        "a pour point"@fr ;
+    rdfs:domain ex:EnsemblePoints ;
+    rdfs:range ex:PointPrompt .
+
+ex:aSymptome a owl:ObjectProperty ;
+    rdfs:label "has symptom"@en,
+        "a pour symptôme"@fr ;
+    rdfs:domain ex:Plante ;
+    rdfs:range ex:Symptome .
+
+ex:appartientA a owl:ObjectProperty ;
+    rdfs:label "belongs to"@en,
+        "appartient à"@fr ;
+    rdfs:domain ex:Feuille ;
+    rdfs:range ex:Plante .
+
+ex:coordX a owl:DatatypeProperty ;
+    rdfs:label "x coordinate (pixels)"@en,
+        "coordonnée x (pixels)"@fr ;
+    rdfs:domain ex:PointPrompt ;
+    rdfs:range xsd:integer .
+
+ex:coordY a owl:DatatypeProperty ;
+    rdfs:label "y coordinate (pixels)"@en,
+        "coordonnée y (pixels)"@fr ;
+    rdfs:domain ex:PointPrompt ;
+    rdfs:range xsd:integer .
+
+ex:estPositif a owl:DatatypeProperty ;
+    rdfs:label "is a positive point"@en,
+        "est un point positif"@fr ;
+    rdfs:domain ex:PointPrompt ;
+    rdfs:range xsd:boolean .
+
+ex:fichierMasque a owl:DatatypeProperty ;
+    rdfs:label "mask file"@en,
+        "fichier du masque"@fr ;
+    rdfs:domain oa:Annotation ;
+    rdfs:range xsd:string .
+
+ex:indiceMasque_lobe a owl:DatatypeProperty ;
+    rdfs:label "chosen mask index (lobe)"@en,
+        "indice du masque retenu (lobe)"@fr ;
+    rdfs:domain prov:Activity ;
+    rdfs:range xsd:integer .
+
+ex:indiceMasque_symptome a owl:DatatypeProperty ;
+    rdfs:label "chosen mask index (symptom)"@en,
+        "indice du masque retenu (symptôme)"@fr ;
+    rdfs:domain prov:Activity ;
+    rdfs:range xsd:integer .
+
+ex:maladieSuspectee a owl:ObjectProperty ;
+    rdfs:label "suspected disease"@en,
+        "maladie suspectée"@fr ;
+    rdfs:domain ex:Plante ;
+    rdfs:range ex:Maladie .
+
+ex:multimaskOutput a owl:DatatypeProperty ;
+    rdfs:label "SAM multimask_output option"@en,
+        "option multimask_output de SAM"@fr ;
+    rdfs:domain prov:Activity ;
+    rdfs:range xsd:boolean .
+
+ex:observeSur a owl:ObjectProperty ;
+    rdfs:label "observed on"@en,
+        "observé sur"@fr ;
+    rdfs:domain ex:Symptome ;
+    rdfs:range ex:Feuille .
+
+ex:represente a owl:ObjectProperty ;
+    rdfs:label "depicts"@en,
+        "représente"@fr ;
+    rdfs:domain ex:ImageSource ;
+    rdfs:range ex:Plante .
+
+ex:sha256 a owl:DatatypeProperty ;
+    rdfs:label "SHA-256 digest"@en,
+        "empreinte SHA-256"@fr ;
+    rdfs:domain prov:Entity ;
+    rdfs:range xsd:string .
+
+ex:situeSurLobe a owl:ObjectProperty ;
+    rdfs:label "located on lobe"@en,
+        "situé sur le lobe"@fr ;
+    rdfs:domain ex:Symptome ;
+    rdfs:range ex:Lobe .
+
+ex:unite a owl:ObjectProperty ;
+    rdfs:label "unit"@en,
+        "unité"@fr ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range ex:Unite .
+
+agrovoc:c_33962 a ex:Maladie ;
+    rdfs:label "African cassava mosaic virus"@en ;
+    rdfs:comment "Concept AGROVOC consulté sur agrovoc.fao.org le 2026-11-30."@fr .
+
+ex:Dice a sosa:ObservableProperty ;
+    rdfs:label "Dice coefficient"@en,
+        "Dice"@fr .
+
+ex:IoU a sosa:ObservableProperty ;
+    rdfs:label "IoU (intersection over union)"@en,
+        "IoU"@fr .
+
+ex:PoidsSAM a prov:Entity ;
+    rdfs:label "sam_vit_b_01ec64.pth" ;
+    ex:sha256 "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912" .
+
+ex:Point_lobe_1 a ex:PointPrompt ;
+    ex:coordX 345 ;
+    ex:coordY 720 ;
+    ex:estPositif true .
+
+ex:Point_lobe_2 a ex:PointPrompt ;
+    ex:coordX 372 ;
+    ex:coordY 680 ;
+    ex:estPositif true .
+
+ex:Point_lobe_3 a ex:PointPrompt ;
+    ex:coordX 380 ;
+    ex:coordY 600 ;
+    ex:estPositif true .
+
+ex:Point_lobe_4 a ex:PointPrompt ;
+    ex:coordX 260 ;
+    ex:coordY 720 ;
+    ex:estPositif false .
+
+ex:Point_lobe_5 a ex:PointPrompt ;
+    ex:coordX 430 ;
+    ex:coordY 730 ;
+    ex:estPositif false .
+
+ex:Point_lobe_6 a ex:PointPrompt ;
+    ex:coordX 300 ;
+    ex:coordY 870 ;
+    ex:estPositif false .
+
+ex:Point_lobe_7 a ex:PointPrompt ;
+    ex:coordX 340 ;
+    ex:coordY 790 ;
+    ex:estPositif true .
+
+ex:Point_symptome_1 a ex:PointPrompt ;
+    ex:coordX 375 ;
+    ex:coordY 643 ;
+    ex:estPositif true .
+
+ex:Point_symptome_2 a ex:PointPrompt ;
+    ex:coordX 359 ;
+    ex:coordY 652 ;
+    ex:estPositif true .
+
+ex:Point_symptome_3 a ex:PointPrompt ;
+    ex:coordX 358 ;
+    ex:coordY 672 ;
+    ex:estPositif true .
+
+ex:Point_symptome_4 a ex:PointPrompt ;
+    ex:coordX 361 ;
+    ex:coordY 693 ;
+    ex:estPositif true .
+
+ex:Point_symptome_5 a ex:PointPrompt ;
+    ex:coordX 335 ;
+    ex:coordY 680 ;
+    ex:estPositif false .
+
+ex:Point_symptome_6 a ex:PointPrompt ;
+    ex:coordX 328 ;
+    ex:coordY 705 ;
+    ex:estPositif false .
+
+ex:Point_symptome_7 a ex:PointPrompt ;
+    ex:coordX 382 ;
+    ex:coordY 706 ;
+    ex:estPositif false .
+
+ex:Point_symptome_8 a ex:PointPrompt ;
+    ex:coordX 362 ;
+    ex:coordY 735 ;
+    ex:estPositif false .
+
+ex:Point_symptome_9 a ex:PointPrompt ;
+    ex:coordX 338 ;
+    ex:coordY 730 ;
+    ex:estPositif false .
+
+ex:Pourcent a ex:Unite ;
+    rdfs:label "percent"@en,
+        "pourcentage"@fr .
+
+ex:Prompts_lobe a ex:EnsemblePoints,
+        prov:Entity ;
+    rdfs:label "prompt points of the 'lobe' mask"@en,
+        "points de prompt du masque « lobe »"@fr ;
+    ex:aPoint ex:Point_lobe_1,
+        ex:Point_lobe_2,
+        ex:Point_lobe_3,
+        ex:Point_lobe_4,
+        ex:Point_lobe_5,
+        ex:Point_lobe_6,
+        ex:Point_lobe_7 .
+
+ex:Prompts_symptome a ex:EnsemblePoints,
+        prov:Entity ;
+    rdfs:label "prompt points of the 'symptome' mask"@en,
+        "points de prompt du masque « symptome »"@fr ;
+    ex:aPoint ex:Point_symptome_1,
+        ex:Point_symptome_2,
+        ex:Point_symptome_3,
+        ex:Point_symptome_4,
+        ex:Point_symptome_5,
+        ex:Point_symptome_6,
+        ex:Point_symptome_7,
+        ex:Point_symptome_8,
+        ex:Point_symptome_9 .
+
+ex:SegmentAnythingModel a prov:SoftwareAgent ;
+    rdfs:label "Segment Anything Model (vit_b)"@en,
+        "Segment Anything Model (vit_b)"@fr ;
+    dcterms:bibliographicCitation "Kirillov et al., Segment Anything, ICCV 2023." ;
+    dcterms:hasVersion "segment-anything 1.0" .
+
+ex:Severite a sosa:ObservableProperty ;
+    rdfs:label "severity"@en,
+        "sévérité"@fr .
+
+ex:ActiviteAnnotationManuelle a prov:Activity ;
+    rdfs:label "manual annotation of the symptom"@en,
+        "annotation manuelle du symptôme"@fr ;
+    prov:used ex:Image1 ;
+    prov:wasAssociatedWith ex:Auteure .
+
+ex:Feuille1 a ex:Feuille,
+        po:0025034 ;
+    rdfs:label "cassava leaf"@en,
+        "feuille de manioc"@fr ;
+    ex:appartientA ex:Plante1 .
+
+ex:MasqueLobeSAM a prov:Entity ;
+    rdfs:label "SAM mask of the lobe"@en,
+        "masque SAM du lobe"@fr ;
+    prov:wasGeneratedBy ex:ActiviteSegmentationSAM .
+
+ex:MasqueSymptomeManuel a prov:Entity ;
+    rdfs:label "manual annotation of the symptom"@en,
+        "annotation manuelle du symptôme"@fr ;
+    prov:wasAttributedTo ex:Auteure ;
+    prov:wasGeneratedBy ex:ActiviteAnnotationManuelle .
+
+ex:MasqueSymptomeSAM a prov:Entity ;
+    rdfs:label "SAM mask of the symptom"@en,
+        "masque SAM du symptôme"@fr ;
+    prov:wasGeneratedBy ex:ActiviteSegmentationSAM .
+
+ex:Pixel a ex:Unite ;
+    rdfs:label "pixel"@en,
+        "pixel"@fr .
+
+ex:Plante1 a agrovoc:c_4579,
+        ex:Plante ;
+    rdfs:label "photographed cassava plant"@en,
+        "plant de manioc photographié"@fr ;
+    ex:aSymptome ex:Symptome1 ;
+    ex:maladieSuspectee agrovoc:c_33962 ;
+    rdfs:comment "Maladie suspectée d'après l'aspect des feuilles ; le diagnostic n'est pas confirmé dans ce travail. "@fr .
+
+ex:ScoreConfianceSAM a sosa:ObservableProperty ;
+    rdfs:label "SAM confidence score"@en,
+        "score de confiance SAM"@fr .
+
+ex:ScriptSegment a prov:SoftwareAgent ;
+    rdfs:label "segment.py" ;
+    ex:sha256 "e0741bcd640cb1232995e19425c31e6c4148d0fb86d05d52cc6c48109cac70c1" ;
+    dcterms:hasVersion "Python 3.12.3" ;
+    dcterms:requires "torch 2.15.0" .
+
+ex:Surface a sosa:ObservableProperty ;
+    rdfs:label "area"@en,
+        "surface"@fr .
+
+ex:Auteure a prov:Person ;
+    rdfs:label "LANGOUL FADILA MARIAMA MOUNIRA" .
+
+ex:Lobe1 a ex:Lobe ;
+    rdfs:label "central lobe of the leaf"@en,
+        "lobe central de la feuille"@fr ;
+    dcterms:isPartOf ex:Feuille1 .
+
+ex:SansUnite a ex:Unite ;
+    rdfs:label "unitless (dimensionless)"@en,
+        "sans unité (grandeur sans dimension)"@fr .
+
+ex:ActiviteQuantification a prov:Activity ;
+    rdfs:label "quantification and evaluation"@en,
+        "quantification et évaluation"@fr ;
+    prov:used ex:MasqueLobeSAM,
+        ex:MasqueSymptomeManuel,
+        ex:MasqueSymptomeSAM ;
+    prov:wasAssociatedWith ex:Auteure,
+        ex:ScriptSegment .
+
+ex:Image1 a ex:ImageSource,
+        prov:Entity ;
+    rdfs:label "photograph of a cassava leaf"@en,
+        "photographie de feuille de manioc"@fr ;
+    ex:represente ex:Plante1 ;
+    ex:sha256 "274b029dfdcb458f7529618be76435b9b45c6183a769a04203f0b6dd2806ee73" ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:creator "LANGOUL FADILA MARIAMA MOUNIRA" ;
+    dcterms:description "Photographie personnelle prise avec : GOOGLE PIXEL 6a."@fr ;
+    dcterms:format "image/jpeg" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    dcterms:source "images/Manioc3.jpeg" ;
+    dcterms:spatial "Yaoundé" ;
+    dcterms:title "Feuille de manioc, Semaine 3"@fr .
+
+ex:ActiviteSegmentationSAM a prov:Activity ;
+    rdfs:label "SAM segmentation"@en,
+        "segmentation par SAM"@fr ;
+    ex:multimaskOutput false ;
+    rdfs:comment "multimask_output = false : SAM renvoie un seul masque par jeu de points, conservé tel quel."@fr ;
+    prov:used ex:Image1,
+        ex:PoidsSAM,
+        ex:Prompts_lobe,
+        ex:Prompts_symptome ;
+    prov:wasAssociatedWith ex:Auteure,
+        ex:ScriptSegment,
+        ex:SegmentAnythingModel .
+
+ex:Symptome1 a agrovoc:c_1579,
+        ex:Symptome ;
+    rdfs:label "chlorosis (yellow areas of the central lobe)"@en,
+        "chlorose (zones jaunes du lobe central)"@fr ;
+    ex:observeSur ex:Feuille1 ;
+    ex:situeSurLobe ex:Lobe1 .
+

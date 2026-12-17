@@ -1,11 +1,5 @@
 # Semaine 3 - LANGOUL : segmentation d'un symptôme du manioc (SAM) vers un graphe RDF
 
-**Encadrant :** Pr. Aminou Halidou  
-**Date limite :** jeudi 3 décembre 2026
-
-Ce dépôt est un modèle à compléter. Les éléments `A_COMPLETER` sont des
-placeholders, pas des données ni des résultats. Ne renseigne que des valeurs
-obtenues et vérifiées.
 
 ## 1. Données et provenance
 
@@ -15,10 +9,6 @@ obtenues et vérifiées.
 - Date et lieu de prise de vue, si disponibles : 2026-12-02.
 - Licence et preuve de la licence : https://creativecommons.org/licenses/by-nc/4.0/.
  
-
-L'image Plantix fournie dans les fichiers de la Semaine 2 est conservée à titre
-historique et d'essai interne. Elle ne doit pas être utilisée comme image de
-référence pour les nouveaux résultats de la Semaine 3.
 
 ## 2. Installation
 
@@ -33,8 +23,7 @@ pip install -r requirements.txt
 ```
 
 Télécharger le checkpoint correspondant exactement au modèle SAM choisi
-(`vit_b`, `vit_l` ou `vit_h`) depuis une source officielle. Indiquer ici
-l'URL effectivement utilisée, le nom du fichier et, si possible, son empreinte.
+(`vit_b`, `vit_l` ou `vit_h`) depuis une source officielle. 
 
 - URL vit_b : https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
 - Nom du fichier : sam_vit_b_01ec64.pth
@@ -63,6 +52,10 @@ Le script doit produire deux masques distincts (symptôme et lobe), l'image
 superposée et les mesures. Documenter les noms exacts des fichiers générés
 et toute commande complémentaire. Le résultat doit être reproductible avec
 les mêmes paramètres et le même checkpoint.
+
+- masques/image_superposee.png : contient l'image superposée.
+- masques/masque_lobe.png : contient le masque du lobe choisi en noir et blanc.
+- masqes/masque_symptôme : contient le masque du lobe choisi en noir et blanc.
 
 ## 4. Annotation manuelle et mesures
 
@@ -149,7 +142,9 @@ dont Kirillov et al., « Segment Anything », ICCV 2023.
 Décrire en 3 à 5 lignes les limites observées : qualité et résolution de
 l'image, ambiguïtés de segmentation, choix des points, annotation manuelle,
 généralisation et limites des mesures. Ne pas présenter une limite supposée
-comme un résultat observé.
+comme un résultat observé. 
+
+Le fichier image fait 756 × 1008 pixels, par conséquent les petits détails sont peu précis. La formule suppose que le symptôme est à l'intérieur du lobe. Si des pixels du symptôme sortent du lobe, le script les signale; la chlorose a des contours diffus qui dépendent de l'annotateur ; les points de prompt sont choisis manuellement et le résultat y est sensible ; 50 pixels du masque du symptôme sortent du masque du lobe, alors que la formule de sévérité suppose le symptôme inclus dans le lobe
 
 ## 10. Structure attendue du dépôt
 
@@ -157,16 +152,26 @@ comme un résultat observé.
 .
 ├── README.md
 ├── requirements.txt
+├── requirements-freeze.txt
 ├── segment.py
 ├── prompts.json
+├── json-vers-masque.py
+├── annotations/
+|	└── Manioc3.json
 ├── images/
-│   └── image_originale.ext
+│   └── Manioc3.jpeg
 ├── masques/
 │   ├── masque_symptome.png
 │   ├── masque_lobe.png
 │   ├── annotation_manuelle.png
 │   └── image_superposee.png
+├── checkpoints/
+│   └── sam_vit_b_01ec64.pth
 ├── mesures.csv
+├── outil-points.py
+├── annotation.py
+├── construire_graphe.py
+├── executer_requete.py
 ├── semaine3_LANGOUL.ttl
 ├── shapes.ttl
 ├── requete.rq
@@ -175,5 +180,4 @@ comme un résultat observé.
 └── note_scientifique.pdf
 ```
 
-Les noms exacts peuvent être adaptés si le README les documente sans
-ambiguïté. Le dépôt final ne doit contenir aucun placeholder non résolu.
+
